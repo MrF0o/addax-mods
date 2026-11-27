@@ -1,0 +1,4 @@
+dist/
+*.zip
+# a mod writes its settings here on its first start: never part of the repository
+storage/

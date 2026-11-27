@@ -1,0 +1,53 @@
+{
+  "format_version": "1.21.0",
+  "minecraft:geometry": [
+    {
+      "description": {
+        "identifier": "geometry.${mod}.chest",
+        "texture_width": 64,
+        "texture_height": 64,
+        "visible_bounds_width": 2,
+        "visible_bounds_height": 2,
+        "visible_bounds_offset": [0, 0.5, 0]
+      },
+      "bones": [
+        {
+          "name": "base",
+          "pivot": [0, 0, 0],
+          "cubes": [
+            {
+              "origin": [-7, 0, -7],
+              "size": [14, 10, 14],
+              "uv": {
+                "east": { "uv": [0, 33], "uv_size": [14, 10] },
+                "north": { "uv": [14, 33], "uv_size": [14, 10] },
+                "west": { "uv": [28, 33], "uv_size": [14, 10] },
+                "south": { "uv": [42, 33], "uv_size": [14, 10] },
+                "up": { "uv": [14, 19], "uv_size": [14, 14] },
+                "down": { "uv": [28, 19], "uv_size": [14, 14] }
+              }
+            }
+          ]
+        },
+        {
+          "name": "lid",
+          "pivot": [0, 10, 0],
+          "cubes": [
+            {
+              "origin": [-7, 10, -7],
+              "size": [14, 4, 14],
+              "uv": {
+                "east": { "uv": [0, 14], "uv_size": [14, 4] },
+                "north": { "uv": [14, 14], "uv_size": [14, 4] },
+                "west": { "uv": [28, 14], "uv_size": [14, 4] },
+                "south": { "uv": [42, 14], "uv_size": [14, 4] },
+                "up": { "uv": [14, 0], "uv_size": [14, 14] },
+                "down": { "uv": [28, 0], "uv_size": [14, 14] }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

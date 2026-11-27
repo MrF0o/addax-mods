@@ -1,0 +1,12 @@
+{
+  "id": "fastleafdecay",
+  "name": "Fast Leaf Decay",
+  "version": "1.0.0",
+  "entry": "main.js",
+  "description": "Makes leaves decay faster after you chop down a tree.",
+  "license": "MIT",
+  "categories": [
+    "utility",
+    "world"
+  ]
+}

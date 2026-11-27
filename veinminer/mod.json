@@ -1,0 +1,12 @@
+{
+  "id": "veinminer",
+  "name": "Vein Miner",
+  "version": "1.0.0",
+  "entry": "main.js",
+  "description": "Breaks a whole ore vein or tree when you mine one block while sneaking.",
+  "license": "MIT",
+  "categories": [
+    "utility",
+    "equipment"
+  ]
+}
