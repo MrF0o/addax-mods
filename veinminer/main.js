@@ -159,7 +159,7 @@ function findVein(getBlockId, start, blockId, limit, includeDiagonals) {
 /** The item stack in the player's selected hotbar slot, or null. */
 function heldStack(player) {
   const inventory = player.inventory;
-  return inventory.getStack(inventory.selectedSlot);
+  return inventory.get(inventory.selectedSlot);
 }
 
 function isSuitableTool(stack, kind, blockState) {
@@ -245,7 +245,7 @@ function continueVein(vein) {
     // Stop when the player switched slots, swapped the tool, or the tool is down to its last use.
     const inventory = player.inventory;
     const tool = inventory.selectedSlot === vein.toolSlot
-      ? inventory.getStack(vein.toolSlot)
+      ? inventory.get(vein.toolSlot)
       : null;
     if (tool === null || tool.item !== vein.toolItem || isAboutToBreak(tool)) return false;
 
