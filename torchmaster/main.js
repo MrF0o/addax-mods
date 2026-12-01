@@ -280,7 +280,8 @@ function onNaturalSpawn(event) {
     if (!isProtected(blocker, event.world.dimension, event.pos, event.world)) continue;
 
     blockedSpawnCount++;
-    return false;
+    event.cancel();
+    return;
   }
 }
 
