@@ -673,9 +673,6 @@ class FeralFlareLanternEntity extends BlockEntity {
   }
 }
 
-/** Block faces in the order the game numbers them. */
-const FACE_NAMES = ["down", "up", "north", "south", "west", "east"];
-
 /** The direction opposite to each block face. */
 const OPPOSITE_FACE = {
   down: "up",
@@ -806,7 +803,7 @@ class FeralFlareLanternBlock extends Block {
   /** Attaches the lantern to the block face the player placed it against. */
   getPlacementState(ctx) {
     const state = super.getPlacementState(ctx);
-    const clickedFace = FACE_NAMES[ctx.face];
+    const clickedFace = ctx.face;
     const attachedTo = OPPOSITE_FACE[clickedFace] ?? "down";
     return state.with("facing", attachedTo);
   }
