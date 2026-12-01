@@ -322,7 +322,7 @@ function drawPanel(g, panel, title) {
 }
 
 /** Id of the range screen and name of the channel that tells clients a torch or lamp is gone. */
-const RANGE_SCREEN = "range_display";
+const RANGE_SCREEN = "torchmaster:range_display";
 const RANGE_REMOVED_CHANNEL = "range_removed";
 
 /** Colours the range display cycles through, as in the original mod. */
@@ -349,7 +349,9 @@ const RANGE_EDGE_THICKNESS = 0.08;
 /** Range displays turned on in this game, by overlay id: `{ colorIndex }`. Client side. */
 const shownRanges = new Map();
 
-const rangeOverlayId = (dimension, pos) => `range_${dimension}_${pos.x}_${pos.y}_${pos.z}`;
+// An overlay id is "torchmaster:<name>" with one colon, so a mod dimension's colon becomes a dot.
+const rangeOverlayId = (dimension, pos) =>
+  `torchmaster:range_${String(dimension).replace(":", ".")}_${pos.x}_${pos.y}_${pos.z}`;
 
 /**
  * Builds the display of a protected cube: see-through faces and solid edges.
@@ -699,7 +701,7 @@ const LANTERN_ROTATION = {
 };
 
 /** Id of the lantern's screen and name of the channel its button talks to the server on. */
-const LANTERN_SCREEN = "feral_flare_lantern";
+const LANTERN_SCREEN = "torchmaster:feral_flare_lantern";
 const LANTERN_CHANNEL = "lantern_mode";
 
 /** A player can change a lantern's mode from at most this many blocks away. */
