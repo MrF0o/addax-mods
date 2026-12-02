@@ -156,10 +156,19 @@ function findVein(getBlockId, start, blockId, limit, includeDiagonals) {
   return vein;
 }
 
+/**
+ * The whole stack in an inventory slot (damage and enchantments included), or
+ * null. Launcher 0.3 reads it with `getStack`, where `get` gives only the item
+ * and count; later launchers read it with `get`.
+ */
+function wholeStack(inventory, slot) {
+  return typeof inventory.getStack === "function" ? inventory.getStack(slot) : inventory.get(slot);
+}
+
 /** The item stack in the player's selected hotbar slot, or null. */
 function heldStack(player) {
   const inventory = player.inventory;
-  return inventory.get(inventory.selectedSlot);
+  return wholeStack(inventory, inventory.selectedSlot);
 }
 
 function isSuitableTool(stack, kind, blockState) {
@@ -245,7 +254,7 @@ function continueVein(vein) {
     // Stop when the player switched slots, swapped the tool, or the tool is down to its last use.
     const inventory = player.inventory;
     const tool = inventory.selectedSlot === vein.toolSlot
-      ? inventory.get(vein.toolSlot)
+      ? wholeStack(inventory, vein.toolSlot)
       : null;
     if (tool === null || tool.item !== vein.toolItem || isAboutToBreak(tool)) return false;
 

@@ -191,6 +191,15 @@ function planSlots(filledSlots, newSize) {
 }
 
 /**
+ * The whole stack in a slot (count, damage, enchantments and name), or null.
+ * Launcher 0.3 reads it with `getStack`, where `get` gives only the item and
+ * count; later launchers read it with `get`.
+ */
+function wholeStack(container, slot) {
+  return typeof container.getStack === "function" ? container.getStack(slot) : container.get(slot);
+}
+
+/**
  * Replaces the chest at `pos` with the chest of `tier`, keeping its contents
  * and facing.
  *
@@ -206,7 +215,7 @@ function upgradeChest(dimension, pos, state, tier) {
   const filledSlots = [];
   const stacks = [];
   for (let slot = 0; slot < oldContainer.size; slot++) {
-    const stack = oldContainer.getStack(slot);
+    const stack = wholeStack(oldContainer, slot);
     if (stack !== null) {
       filledSlots.push(slot);
       stacks.push(stack);
@@ -305,7 +314,7 @@ function createChestEntity(tier) {
 
       const centre = { x: this.pos.x + 0.5, y: this.pos.y + 0.5, z: this.pos.z + 0.5 };
       for (let slot = 0; slot < container.size; slot++) {
-        const stack = container.getStack(slot);
+        const stack = wholeStack(container, slot);
         if (stack !== null) {
           world.spawnItem(stack, centre, { dimension: this.dimension });
         }

@@ -1,7 +1,7 @@
 {
   "id": "torchmaster",
   "name": "Torchmaster",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "main.js",
   "description": "Adds torches that stop mobs from spawning around your base, and a lantern that lights up dark places.",
   "license": "MIT",

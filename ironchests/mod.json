@@ -1,7 +1,7 @@
 {
   "id": "ironchests",
   "name": "Iron Chests",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "entry": "main.js",
   "description": "Adds bigger chests, from copper to obsidian, and upgrades that turn a placed chest into a bigger one.",
   "license": "GPL-3.0",

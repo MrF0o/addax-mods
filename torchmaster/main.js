@@ -20,6 +20,7 @@ import {
   Button,
   commands,
   creative,
+  dimensions,
   DisplayList,
   events,
   Item,
@@ -153,7 +154,7 @@ const SPAWN_BLOCKERS = [
 
 /**
  * Positions of the placed blocks of each spawn blocker, saved with the world
- * and grouped by dimension: save key -> Map of dimension id (as a string) to an
+ * and grouped by dimension: save key -> Map of dimension id ("minecraft:overworld") to an
  * array of [x, y, z]. A save key is loaded on first use in a world.
  */
 const positionsBySaveKey = new Map();
@@ -189,8 +190,27 @@ function savePositions(blocker) {
   world.state(blocker.saveKey, Object.fromEntries(loadedPositions(blocker)));
 }
 
-function addPosition(blocker, dimension, pos) {
+/**
+ * The key of a dimension's positions. Torchmaster 1.0.0 saved them under the
+ * dimension's number in the world (0 for the Overworld); such an entry moves to
+ * the dimension's id the first time that dimension is looked up.
+ */
+function dimensionKey(blocker, dimension) {
   const key = String(dimension);
+  const byDimension = loadedPositions(blocker);
+  if (byDimension.has(key)) return key;
+  const number = dimensions.id(dimension);
+  const oldKey = number === null ? null : String(number);
+  if (oldKey !== null && byDimension.has(oldKey)) {
+    byDimension.set(key, byDimension.get(oldKey));
+    byDimension.delete(oldKey);
+    savePositions(blocker);
+  }
+  return key;
+}
+
+function addPosition(blocker, dimension, pos) {
+  const key = dimensionKey(blocker, dimension);
   const entries = loadedPositions(blocker).get(key) ?? [];
   if (entries.some((entry) => isAt(entry, pos))) return;
 
@@ -200,7 +220,7 @@ function addPosition(blocker, dimension, pos) {
 }
 
 function removePosition(blocker, dimension, pos) {
-  const key = String(dimension);
+  const key = dimensionKey(blocker, dimension);
   const entries = loadedPositions(blocker).get(key);
   if (entries === undefined) return;
 
@@ -222,7 +242,7 @@ function forgetWorld() {
 
 /** Positions of a spawn blocker's blocks in a dimension, as `{x, y, z}` objects. */
 function positionsIn(blocker, dimension) {
-  const entries = loadedPositions(blocker).get(String(dimension)) ?? [];
+  const entries = loadedPositions(blocker).get(dimensionKey(blocker, dimension)) ?? [];
   return entries.map(([x, y, z]) => ({ x, y, z }));
 }
 
@@ -699,6 +719,9 @@ const LANTERN_ROTATION = {
 };
 
 /** Id of the lantern's screen and name of the channel its button talks to the server on. */
+/** Block faces in the order launcher 0.3 numbers them. */
+const FACE_NAMES = ["down", "up", "north", "south", "west", "east"];
+
 const LANTERN_SCREEN = "torchmaster:feral_flare_lantern";
 const LANTERN_CHANNEL = "lantern_mode";
 
@@ -804,7 +827,8 @@ class FeralFlareLanternBlock extends Block {
   /** Attaches the lantern to the block face the player placed it against. */
   getPlacementState(ctx) {
     const state = super.getPlacementState(ctx);
-    const clickedFace = ctx.face;
+    // A face name ("up"); launcher 0.3 gives the face's number instead.
+    const clickedFace = typeof ctx.face === "number" ? FACE_NAMES[ctx.face] : ctx.face;
     const attachedTo = OPPOSITE_FACE[clickedFace] ?? "down";
     return state.with("facing", attachedTo);
   }
